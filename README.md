@@ -77,9 +77,3 @@ It also permits commercial or noncommercial tutorials, reviews, articles, docume
 This limited commentary permission does not grant other commercial rights, authorize promotion of a Competing Product, or permit publication of modified source outside the license's conditions. Other commercial use and competing-product source publication require prior written authorization; distributing installable or executable versions requires prior written authorization whether free or paid.
 
 See [LICENSE.md](LICENSE.md) for the full terms.
-
-## Support AnswerSense
-
-Enjoying AnswerSense? Your support helps make new features and improvements possible.
-
-[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/anslmdevgo)
