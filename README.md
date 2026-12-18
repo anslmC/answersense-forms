@@ -8,7 +8,7 @@ AnswerSense: Forms is a Chromium browser extension that helps answer supported G
 
 ## Providers
 
-AnswerSense currently supports Google Gemini and NVIDIA. Gemini is the easiest recommended starting point. The available models are Gemini 3.5 Flash-Lite, Gemini 3.1 Flash-Lite, Nemotron 3.5 Super VL 120B A12B, and Nemotron 3.5 Lightning 30B A3B through NVIDIA's API.
+AnswerSense currently supports Google Gemini and NVIDIA. Gemini is the easiest recommended starting point. The available Gemini models are Gemini 3.5 Flash-Lite, Gemini 3.1 Flash-Lite (default), Gemini 4 Hydrogen, and Gemini 3.8 Flash. The available NVIDIA models are Nemotron 3.5 Super VL 120B A12B and Nemotron 3.5 Lightning 30B A3B through NVIDIA's API. Models labeled "might be slow due to demand" may respond more slowly during periods of high demand.
 
 ## Get Started
 
