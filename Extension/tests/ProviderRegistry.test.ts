@@ -38,21 +38,31 @@ describe('compiled provider registry', () => {
     });
   });
 
-  it('registers only the supported stable Gemini 3 text models in selector order', () => {
-    expect(resolveProvider(GEMINI_PROVIDER_ID)?.models).toEqual([
-      {
-        modelId: 'gemini-3.5-flash-lite',
-        displayName: 'Gemini 3.5 Flash-Lite',
-        providerId: GEMINI_PROVIDER_ID,
-        endpointHost: GEMINI_ENDPOINT_HOST,
-      },
-      {
-        modelId: GEMINI_MODEL,
-        displayName: 'Gemini 3.1 Flash-Lite',
-        providerId: GEMINI_PROVIDER_ID,
-        endpointHost: GEMINI_ENDPOINT_HOST,
-      },
+  it('registers only the supported Gemini 3 and 4 text models in selector order', () => {
+    expect(
+      resolveProvider(GEMINI_PROVIDER_ID)?.models.map((model) => model.modelId)
+    ).toEqual([
+      'gemini-3.5-flash-lite',
+      GEMINI_MODEL,
+      'gemini-4-hydrogen',
+      'gemini-3.8-flash',
     ]);
+  });
+
+  it('labels Gemini 4 Hydrogen with its demand warning and keeps the default unchanged', () => {
+    const models = resolveProvider(GEMINI_PROVIDER_ID)?.models ?? [];
+    const hydrogen = models.find(
+      (model) => model.modelId === 'gemini-4-hydrogen'
+    );
+
+    expect(hydrogen?.displayName).toBe(
+      'Gemini 4 Hydrogen (might be slow due to demand)'
+    );
+    expect(GEMINI_MODEL).toBe('gemini-3.1-flash-lite');
+    expect(models.some((model) => model.modelId === GEMINI_MODEL)).toBe(true);
+    expect(
+      models.some((model) => model.displayName.includes('requires non-free'))
+    ).toBe(false);
   });
 
   it('resolves a valid provider/model pair and its static adapter', () => {
@@ -102,7 +112,7 @@ describe('compiled provider registry', () => {
     });
     expect(resolveModel(NVIDIA_PROVIDER_ID, NVIDIA_MODEL)).toMatchObject({
       modelId: NVIDIA_MODEL,
-      displayName: 'Nemotron 3.5 Super VL 120B A12B',
+      displayName: 'Nemotron 3.5 Super VL 120B A12B (might be slow due to demand)',
       providerId: NVIDIA_PROVIDER_ID,
       endpointHost: NVIDIA_ENDPOINT_HOST,
     });
@@ -113,6 +123,8 @@ describe('compiled provider registry', () => {
       resolveModel(NVIDIA_PROVIDER_ID, 'nvidia/nemotron-3.5-lightning-30b-a3b')
     ).toMatchObject({
       modelId: 'nvidia/nemotron-3.5-lightning-30b-a3b',
+      displayName:
+        'Nemotron 3.5 Lightning 30B A3B (might be slow due to demand)',
       providerId: NVIDIA_PROVIDER_ID,
       endpointHost: NVIDIA_ENDPOINT_HOST,
     });

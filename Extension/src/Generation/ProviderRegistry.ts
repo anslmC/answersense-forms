@@ -50,6 +50,18 @@ const geminiModels: readonly ModelDefinition[] = Object.freeze([
     providerId: GEMINI_PROVIDER_ID,
     endpointHost: GEMINI_ENDPOINT_HOST,
   }),
+  Object.freeze({
+    modelId: 'gemini-4-hydrogen',
+    displayName: 'Gemini 4 Hydrogen (might be slow due to demand)',
+    providerId: GEMINI_PROVIDER_ID,
+    endpointHost: GEMINI_ENDPOINT_HOST,
+  }),
+  Object.freeze({
+    modelId: 'gemini-3.8-flash',
+    displayName: 'Gemini 3.8 Flash',
+    providerId: GEMINI_PROVIDER_ID,
+    endpointHost: GEMINI_ENDPOINT_HOST,
+  }),
 ]);
 
 const geminiProvider: ProviderDefinition = Object.freeze({
@@ -65,13 +77,13 @@ const geminiProvider: ProviderDefinition = Object.freeze({
 const nvidiaModels: readonly ModelDefinition[] = Object.freeze([
   Object.freeze({
     modelId: NVIDIA_MODEL,
-    displayName: 'Nemotron 3.5 Super VL 120B A12B',
+    displayName: 'Nemotron 3.5 Super VL 120B A12B (might be slow due to demand)',
     providerId: NVIDIA_PROVIDER_ID,
     endpointHost: NVIDIA_ENDPOINT_HOST,
   }),
   Object.freeze({
     modelId: NVIDIA_NEMOTRON_LIGHTNING_MODEL,
-    displayName: 'Nemotron 3.5 Lightning 30B A3B',
+    displayName: 'Nemotron 3.5 Lightning 30B A3B (might be slow due to demand)',
     providerId: NVIDIA_PROVIDER_ID,
     endpointHost: NVIDIA_ENDPOINT_HOST,
   }),
